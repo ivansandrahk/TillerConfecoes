@@ -103,9 +103,8 @@
         
         .carousel-track {
             display: flex; align-items: center; gap: clamp(15px, 3vw, 30px); width: 100%; max-width: 1400px; padding: 40px 50vw; 
-            /* 50vw de padding garante que a primeira e última imagem consigam chegar perfeitamente no centro da tela */
             overflow-x: auto; scroll-behavior: smooth; 
-            scroll-snap-type: x mandatory; /* Obriga a parar numa imagem */
+            scroll-snap-type: x mandatory; 
             -ms-overflow-style: none; scrollbar-width: none;
         }
         .carousel-track::-webkit-scrollbar { display: none; }
@@ -120,7 +119,6 @@
         }
         .card-img { width: 85%; height: 85%; object-fit: contain; transition: var(--transition-smooth); filter: drop-shadow(0 5px 10px rgba(0,0,0,0.5)); pointer-events: none; }
 
-        /* O DESTAQUE: Ativado pelo JavaScript durante a rolagem */
         .card-wrapper.active { transform: scale(1.1); margin: 0 clamp(10px, 2vw, 20px); }
         .card-wrapper.active .card-title { color: var(--red-brand); transform: translateY(-5px); }
         .card-wrapper.active .card {
@@ -155,7 +153,7 @@
         .huge-logo-img { width: 140%; max-width: 1800px; min-width: 600px; object-fit: contain; opacity: 0.9; }
 
         /* ==========================================================================
-           4. BOTTOM SECTION (Cores - Mantidas na Mesma Linha)
+           4. BOTTOM SECTION (Cores)
            ========================================================================== */
         .bottom-section { background: var(--white-pure); padding: clamp(40px, 8vw, 100px) 5%; display: flex; flex-direction: column; align-items: center; position: relative; }
         .swatches { display: flex; flex-wrap: nowrap; justify-content: center; gap: clamp(8px, 1.5vw, 20px); margin-bottom: 50px; z-index: 10; max-width: 100%; overflow-x: auto; padding: 10px; }
@@ -169,7 +167,7 @@
         .swatch.active { background: linear-gradient(135deg, var(--red-dark), var(--red-brand)); transform: scale(1.2); box-shadow: 0 15px 30px rgba(229,0,20,0.4); z-index: 2; border: 2px solid #fff; }
 
         /* ==========================================================================
-           5. FOOTER DARK ZONE (Forçado lado a lado sempre)
+           5. FOOTER DARK ZONE
            ========================================================================== */
         .footer-dark-zone {
             width: 100%; background: linear-gradient(180deg, var(--black-bg), #000); position: relative; margin-top: -100px;
@@ -205,7 +203,7 @@
     <!-- 1. HERO SECTION -->
     <section class="hero">
         <header class="header">
-            <img src="https://dummyimage.com/300x100/ffffff/000.png&text=Sua+Logo+PNG" alt="TILLER" class="logo-img">
+            <img src="imagens/2.png" alt="TILLER" class="logo-img">
         </header>
         
         <div class="hero-bg-text">
@@ -214,12 +212,12 @@
         </div>
 
         <div class="floating-element float-left">
-            <img src="https://dummyimage.com/200x300/dddddd/555.png&text=Costas" class="mini-mockup zoom-img" alt="Costas">
-            <img src="https://dummyimage.com/200x300/dddddd/555.png&text=Detalhe" class="mini-mockup zoom-img" alt="Detalhe">
+            <img src="imagens/2.png" class="mini-mockup zoom-img" alt="Costas">
+            <img src="imagens/2.png" class="mini-mockup zoom-img" alt="Detalhe">
         </div>
 
         <div class="hero-center">
-            <img src="https://dummyimage.com/500x600/e0e0e0/555.png&text=Sua+Camisa+Frente" alt="Camisa Principal" class="main-product-mockup zoom-img">
+            <img src="imagens/2.png" alt="Camisa Principal" class="main-product-mockup zoom-img">
             <a href="https://wa.me/5511999999999?text=Olá!" target="_blank" class="btn-primary">personalise</a>
         </div>
     </section>
@@ -244,11 +242,11 @@
         </div>
 
         <div class="red-zone-center-img">
-            <img src="https://dummyimage.com/600x600/ffffff/e50014.png&text=Imagem+Destaque+Meio" class="zoom-img" alt="Destaque">
+            <img src="imagens/2.png" class="zoom-img" alt="Destaque">
         </div>
         
         <div class="huge-logo-container">
-            <img src="https://dummyimage.com/1500x400/000000/fff.png&text=LOGOMARCA+BRANCA" alt="TILLER" class="huge-logo-img">
+            <img src="imagens/2.png" alt="TILLER" class="huge-logo-img">
         </div>
 
         <div class="wave-bottom">
@@ -274,7 +272,7 @@
         </div>
 
         <div class="footer-top-row">
-            <img src="https://dummyimage.com/350x450/ffffff/555.png&text=Regata+PNG" class="footer-mockup zoom-img" alt="Regata Tiller">
+            <img src="imagens/2.png" class="footer-mockup zoom-img" alt="Regata Tiller">
             <div class="footer-text-content">
                 <h2>Coleção<br>Exclusiva</h2>
                 <p>Descubra a qualidade e o design revolucionário que só a Tiller oferece para elevar seu estilo urbano.</p>
@@ -313,7 +311,7 @@
         function ativarZoomNasImagens() {
             document.querySelectorAll('.zoom-img').forEach(img => {
                 img.addEventListener('click', function(e) {
-                    if(!this.parentElement.classList.contains('active') && this.closest('.card-wrapper')) return; // Só dá zoom se for a do meio
+                    if(!this.parentElement.classList.contains('active') && this.closest('.card-wrapper')) return; 
                     e.stopPropagation();
                     abrirModal(this.src);
                 });
@@ -325,7 +323,7 @@
         const track = document.getElementById('track');
         const dotsContainer = document.getElementById('dotsContainer');
         
-        // Gerar 15 Cards HTML
+        // Gerar 15 Cards HTML (A imagem aqui também foi trocada para a mesma rota)
         for(let i = 0; i < totalCards; i++) {
             let wrapper = document.createElement('div');
             wrapper.className = 'card-wrapper';
@@ -336,7 +334,7 @@
 
             let card = document.createElement('div');
             card.className = 'card';
-            card.innerHTML = `<img src="https://dummyimage.com/150x200/2a2a2a/ffffff.png&text=Camisa+${i+1}" alt="Modelo ${i+1}" class="card-img zoom-img">`;
+            card.innerHTML = `<img src="imagens/2.png" alt="Modelo ${i+1}" class="card-img zoom-img">`;
             
             wrapper.appendChild(titulo);
             wrapper.appendChild(card);
@@ -352,13 +350,11 @@
         const wrappers = document.querySelectorAll('.card-wrapper');
         const dots = document.querySelectorAll('.dot');
 
-        // Centraliza fisicamente a imagem
         function focarCard(index) {
             const scrollLeftPos = wrappers[index].offsetLeft - (track.clientWidth / 2) + (wrappers[index].clientWidth / 2);
             track.scrollTo({ left: scrollLeftPos, behavior: 'smooth' });
         }
 
-        // LÓGICA PRINCIPAL: Quando o usuário rolar a tela, o script descobre qual imagem está no meio!
         track.addEventListener('scroll', () => {
             let centroTela = track.scrollLeft + (track.clientWidth / 2);
             let indiceMaisProximo = 0;
@@ -374,7 +370,6 @@
                 }
             });
 
-            // Aplica a classe "active" APENAS no card que está no meio
             if(currentIndex !== indiceMaisProximo) {
                 wrappers[currentIndex].classList.remove('active');
                 dots[currentIndex].classList.remove('active');
@@ -384,20 +379,17 @@
                 wrappers[currentIndex].classList.add('active');
                 dots[currentIndex].classList.add('active');
                 
-                // Move os pontinhos se precisar (em mobile)
                 const dotPos = dots[currentIndex].offsetLeft - (dotsContainer.clientWidth / 2) + (dots[currentIndex].clientWidth / 2);
                 dotsContainer.scrollTo({ left: dotPos, behavior: 'smooth' });
             }
         });
 
-        // Controles de cliques (Setas, Pontos e Cards nas laterais)
         document.getElementById('prevBtn').addEventListener('click', () => { if(currentIndex > 0) focarCard(currentIndex - 1); });
         document.getElementById('nextBtn').addEventListener('click', () => { if(currentIndex < totalCards - 1) focarCard(currentIndex + 1); });
 
         wrappers.forEach((wrapper, index) => wrapper.addEventListener('click', () => focarCard(index)));
         dots.forEach((dot, index) => dot.addEventListener('click', () => focarCard(index)));
 
-        // Inicializa forçando a ir para o centro e ativando o click no zoom
         setTimeout(() => focarCard(currentIndex), 100);
         ativarZoomNasImagens();
 
